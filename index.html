@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BRACIA — Bracieri d'autore</title>
+    <meta
+      name="description"
+      content="BRACIA progetta bracieri d'autore in acciaio, corten, ghisa e ottone. Il fuoco ha una forma."
+    />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23070504'/><path d='M16 5c4 5 7 8 7 13a7 7 0 0 1-14 0c0-3 2-5 3.5-7 .5 2 1.5 3 2.5 3.5C14 11 15 8 16 5z' fill='%23ff6b1f'/></svg>" />
+  </head>
+  <body class="loading">
+    <!-- Preloader -->
+    <div class="loader" id="loader" aria-hidden="true">
+      <div class="loader__top">
+        <span class="loader__brand">BRACIA<sup>°</sup></span>
+        <span class="loader__tag">Bracieri d'autore</span>
+      </div>
+      <div class="loader__center">
+        <span class="loader__word" data-split>Accendiamo</span>
+      </div>
+      <div class="loader__bottom">
+        <span class="loader__note">Torino — Italia</span>
+        <span class="loader__count"><span id="loadCount">0</span>%</span>
+      </div>
+    </div>
+
+    <!-- Cursore personalizzato -->
+    <div class="cursor" aria-hidden="true">
+      <div class="cursor__dot"></div>
+      <div class="cursor__ring"><span>Vedi</span></div>
+    </div>
+
+    <!-- Scena 3D -->
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <!-- Header -->
+    <header class="site-header" id="siteHeader">
+      <a class="logo" href="#top" aria-label="BRACIA, torna all'inizio">BRACIA<sup>°</sup></a>
+      <nav class="nav" aria-label="Navigazione principale">
+        <a href="#manifesto">Manifesto</a>
+        <a href="#collezione">Collezione</a>
+        <a href="#materia">Materia</a>
+        <a href="#contatti">Contatti</a>
+      </nav>
+      <a class="btn btn--ghost" href="#contatti" data-magnetic>Richiedi offerta</a>
+    </header>
+
+    <!-- Barra di avanzamento -->
+    <aside class="progress" aria-hidden="true">
+      <span class="progress__num" id="progressNum">01</span>
+      <span class="progress__track"><span class="progress__fill" id="progressFill"></span></span>
+      <span class="progress__num">06</span>
+    </aside>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero" data-section="hero">
+        <div class="hero__bg-word" aria-hidden="true">FUOCO</div>
+        <div class="hero__content">
+          <p class="eyebrow reveal">Bracieri d'autore — fatti a mano in Italia</p>
+          <h1 class="hero__title" data-split>
+            Il fuoco ha <em>una forma.</em>
+          </h1>
+          <div class="hero__foot">
+            <a class="scroll-cue" href="#manifesto" aria-label="Scorri al manifesto">
+              <span class="scroll-cue__line"></span>
+              <span>Scorri</span>
+            </a>
+            <p class="hero__lead reveal">
+              Disegniamo bracieri scultorei che diventano il centro dello spazio.
+              Acciaio, ghisa e ottone. Una sola luce: la loro.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- MANIFESTO -->
+      <section class="manifesto" id="manifesto" data-section="manifesto">
+        <div class="manifesto__label reveal">
+          <span class="num">01</span>
+          <span class="rule"></span>
+          <span>Manifesto</span>
+        </div>
+        <div class="manifesto__body">
+          <h2 class="display manifesto__statement" data-split>
+            Non vendiamo fuoco. Progettiamo il luogo dove il fuoco diventa <em>memoria.</em>
+          </h2>
+          <div class="manifesto__cols">
+            <p class="reveal">
+              Ogni braciere nasce da un foglio di metallo, da un gesto manuale e da
+              un'ossessione: la luce che resta quando tutti dormono.
+            </p>
+            <p class="reveal" style="--d: 120ms">
+              Lavoriamo in piccole serie. Tagliamo, pieghiamo e saldiamo a mano.
+              Il tempo, il calore e la cenere fanno il resto.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLLEZIONE -->
+      <section class="collection" id="collezione" data-section="collezione">
+        <div class="collection__intro">
+          <div class="label reveal">
+            <span class="num">02</span>
+            <span class="rule"></span>
+            <span>Collezione</span>
+          </div>
+          <h2 class="display reveal" data-split>Tre forme. Una sola luce.</h2>
+          <p class="collection__hint reveal">
+            Scegli un modello per cambiare il metallo nella scena.
+          </p>
+        </div>
+
+        <div class="collection__cards" role="group" aria-label="Modelli della collezione">
+          <button class="model is-active" type="button" data-model="0" data-cursor="Vedi">
+            <span class="model__idx">01</span>
+            <span class="model__main">
+              <span class="model__name">Tondo</span>
+              <span class="model__mat">Acciaio corten</span>
+            </span>
+            <span class="model__spec">Ø 120 cm · H 34 cm</span>
+            <span class="model__swatch" style="--sw: #9a4a22"></span>
+          </button>
+          <button class="model" type="button" data-model="1" data-cursor="Vedi">
+            <span class="model__idx">02</span>
+            <span class="model__main">
+              <span class="model__name">Alto</span>
+              <span class="model__mat">Ghisa nera</span>
+            </span>
+            <span class="model__spec">Ø 70 cm · H 96 cm</span>
+            <span class="model__swatch" style="--sw: #3b3b40"></span>
+          </button>
+          <button class="model" type="button" data-model="2" data-cursor="Vedi">
+            <span class="model__idx">03</span>
+            <span class="model__main">
+              <span class="model__name">Luna</span>
+              <span class="model__mat">Ottone brunito</span>
+            </span>
+            <span class="model__spec">Ø 90 cm · H 42 cm</span>
+            <span class="model__swatch" style="--sw: #b8913f"></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- MATERIA -->
+      <section class="matter" id="materia" data-section="materia">
+        <div class="marquee" aria-hidden="true">
+          <div class="marquee__track">
+            <span>Corten</span><i>✳</i><span>Ghisa</span><i>✳</i><span>Ottone</span><i>✳</i><span>Acciaio</span><i>✳</i><span>Fuoco</span><i>✳</i>
+            <span>Corten</span><i>✳</i><span>Ghisa</span><i>✳</i><span>Ottone</span><i>✳</i><span>Acciaio</span><i>✳</i><span>Fuoco</span><i>✳</i>
+          </div>
+        </div>
+
+        <div class="matter__inner">
+          <div class="label reveal">
+            <span class="num">03</span>
+            <span class="rule"></span>
+            <span>Materia</span>
+          </div>
+          <h2 class="display reveal" data-split>Costruiti per durare più della festa.</h2>
+
+          <ul class="stats">
+            <li class="reveal">
+              <span class="stats__val"><b data-count="1200">0</b>°C</span>
+              <span class="stats__lab">Temperatura di fusione dell'acciaio</span>
+            </li>
+            <li class="reveal" style="--d: 90ms">
+              <span class="stats__val"><b data-count="8">0</b> mm</span>
+              <span class="stats__lab">Spessore del metallo a vista</span>
+            </li>
+            <li class="reveal" style="--d: 180ms">
+              <span class="stats__val"><b data-count="10">0</b> anni</span>
+              <span class="stats__lab">Garanzia su struttura e saldature</span>
+            </li>
+            <li class="reveal" style="--d: 270ms">
+              <span class="stats__val"><b data-count="100">0</b>%</span>
+              <span class="stats__lab">Fatto a mano, pezzo per pezzo</span>
+            </li>
+          </ul>
+
+          <ol class="steps">
+            <li class="reveal"><span>01</span><h3>Taglio</h3><p>Il metallo prende la sua prima forma. Precisione al millimetro.</p></li>
+            <li class="reveal" style="--d: 80ms"><span>02</span><h3>Piega</h3><p>La lamiera si curva a mano, seguendo il disegno della luce.</p></li>
+            <li class="reveal" style="--d: 160ms"><span>03</span><h3>Saldatura</h3><p>Ogni giunto è saldato a TIG e lucidato fino a sparire.</p></li>
+            <li class="reveal" style="--d: 240ms"><span>04</span><h3>Fuoco</h3><p>La fiamma ossidrica ossida la superficie. Il colore nasce qui.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- CITAZIONE -->
+      <section class="quote" data-section="quote">
+        <blockquote class="quote__text" data-split>
+          «La cenere cade. <em>La luce resta.</em>»
+        </blockquote>
+        <cite class="quote__by reveal">— Elio Ranza, fondatore</cite>
+      </section>
+
+      <!-- CONTATTI -->
+      <section class="contact" id="contatti" data-section="contatti">
+        <div class="contact__inner">
+          <div class="label reveal">
+            <span class="num">04</span>
+            <span class="rule"></span>
+            <span>Contatti</span>
+          </div>
+          <h2 class="display contact__title" data-split>Accendiamo il tuo <em>spazio.</em></h2>
+          <p class="contact__lead reveal">
+            Progetti privati, terrazze, hotel e ristoranti. Raccontaci il luogo:
+            rispondiamo entro due giorni con un progetto e un preventivo.
+          </p>
+          <div class="contact__actions reveal" style="--d: 120ms">
+            <a class="btn btn--solid" href="mailto:ciao@bracia.it" data-magnetic>Scrivici — ciao@bracia.it</a>
+            <a class="link-arrow" href="#collezione">Guarda i modelli <span>→</span></a>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          <span>© 2026 BRACIA° — Bracieri d'autore</span>
+          <span class="site-footer__mid">Torino · Milano · in tutta Italia</span>
+          <span class="site-footer__links">
+            <a href="#" rel="noopener">Instagram</a>
+            <a href="#" rel="noopener">Pinterest</a>
+            <a href="#top">Torna su ↑</a>
+          </span>
+        </footer>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
